@@ -21,6 +21,9 @@ This portfolio is a carefully crafted digital experience demonstrating advanced 
 - Mobile-first responsive design adapted for multiple breakpoints.
 - Performance optimization with a Vite-based build system.
 
+![Portfolio Preview](public/gifs/dashboard-gif.gif)
+*A quick preview of the interactive portfolio and its dynamic animations.*
+
 ## Live Demo
 [View Live Portfolio](https://web-devlopment-portfolio.vercel.app)
 
