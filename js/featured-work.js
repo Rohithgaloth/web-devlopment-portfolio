@@ -81,18 +81,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const featuredTitles = document.querySelector(".featured-titles");
     const moveDistance = window.innerWidth * 4; // Distance for title movement
 
+    // Array of the specific 4 project images
+    const projectImages = [
+      "/images/dashboard.png",
+      "/images/work-items/CRYPTVAULT.png",
+      "/images/work-items/voting-system.png",
+      "/images/work-items/costoflivingbenagluru.png"
+    ];
+
     // Create image cards dynamically
     const imagesContainer = document.querySelector(".featured-images");
     imagesContainer.innerHTML = ""; // Clear existing content
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 0; i < projectImages.length; i++) {
       const featuredImgCard = document.createElement("div");
-      featuredImgCard.className = `featured-img-card featured-img-card-${i}`;
+      featuredImgCard.className = `featured-img-card featured-img-card-${i + 1}`;
       const img = document.createElement("img");
-      img.src = `/images/work-items/work-item-${i}.jpg`;
-      img.alt = `featured work image ${i}`;
+      img.src = projectImages[i];
+      img.alt = `featured work image ${i + 1}`;
       featuredImgCard.appendChild(img);
       // Set initial position from predefined coordinates
-      const position = featuredCardPos[i - 1];
+      const position = featuredCardPos[i];
       gsap.set(featuredImgCard, {
         x: position.x,
         y: position.y,
@@ -125,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Animate image cards (z-position and scale) with stagger
         featuredImgCards.forEach((featuredImgCard, index) => {
-          const staggerOffset = index * 0.075; // Delay per card
+          const staggerOffset = index * 0.2; // Delay per card (increased for 4 cards)
           const scaledProgress = (self.progress - staggerOffset) * 2; // Adjust progress
           const individualProgress = Math.max(0, Math.min(1, scaledProgress)); // Clamp to [0,1]
           const newZ = -1500 + (1500 + 1500) * individualProgress; // Move from -1500 to 1500
